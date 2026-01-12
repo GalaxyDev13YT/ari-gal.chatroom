@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>html chat thingy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://iframe.chat/scripts/main.min.js"></script>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            font-family: "Courier New", monospace;
+            overflow: hidden;
+        }
+
+        #chattable {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: none;
+        }
+
+        #pin-screen {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #001100, #000000);
+            color: #00ff66;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .terminal {
+            border: 2px solid #00ff66;
+            padding: 25px;
+            width: 90%;
+            max-width: 420px;
+            box-shadow: 0 0 20px #00ff66;
+        }
+
+        .terminal h1 {
+            margin: 0 0 10px;
+            font-size: 18px;
+        }
+
+        .terminal p {
+            margin: 0 0 15px;
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        .terminal input {
+            width: 100%;
+            background: black;
+            border: none;
+            border-bottom: 2px solid #00ff66;
+            color: #00ff66;
+            font-size: 16px;
+            padding: 6px;
+            outline: none;
+        }
+
+        .terminal button {
+            margin-top: 15px;
+            width: 100%;
+            background: black;
+            color: #00ff66;
+            border: 2px solid #00ff66;
+            padding: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .terminal button:hover {
+            background: #00ff66;
+            color: black;
+        }
+
+        .error {
+            margin-top: 10px;
+            color: #ff3333;
+            display: none;
+            font-size: 13px;
+        }
+
+        .cursor::after {
+            content: "_";
+            animation: blink 1s steps(1) infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="pin-screen">
+    <div class="terminal">
+        <h1>ACCESS REQUIRED<span class="cursor"></span></h1>
+        <p>Enter security PIN to unlock chat interface.</p>
+        <input type="password" id="pin-input" placeholder="ENTER PIN">
+        <button onclick="checkPin()">AUTHENTICATE</button>
+        <div class="error" id="error">ACCESS DENIED</div>
+    </div>
+</div>
+
+<iframe 
+    src="https://iframe.chat/embed?chat=56905105"
+    id="chattable">
+</iframe>
+
+<script>
+    const CORRECT_PIN = "angel";
+
+    function checkPin() {
+        const input = document.getElementById("pin-input").value;
+        const error = document.getElementById("error");
+
+        if (input === CORRECT_PIN) {
+            document.getElementById("pin-screen").style.display = "none";
+            document.getElementById("chattable").style.display = "block";
+
+            chattable.initialize({
+                theme: "Hacker Terminal"
+            });
+        } else {
+            error.style.display = "block";
+        }
+    }
+
+    document.getElementById("pin-input").addEventListener("keydown", e => {
+        if (e.key === "Enter") checkPin();
+    });
+</script>
+
+</body>
+</html>
